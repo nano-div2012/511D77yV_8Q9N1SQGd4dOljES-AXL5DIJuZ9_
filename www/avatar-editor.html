@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="asset-pack.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avatar</title>
+  <script type="importmap">
+    {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+  </script>
+  <link rel="stylesheet" href="/home-navbar.css">
+  <link rel="stylesheet" href="/avatar-editor.css">
+  <script type="module" src="/avatar-editor.js"></script>
+</head>
+<body>
+  <main class="avatar-page">
+    <header class="avatar-editor-header">
+      <h1>Avatar Editor</h1>
+      <div class="catalog-header"><div>Explore the catalog to find more clothes!</div><a href="/catalog.html">Get More</a></div>
+    </header>
+    <div class="avatar-layout">
+      <aside class="avatar-preview-column" aria-label="Avatar preview">
+        <div class="avatar-preview" id="avatar-preview"><canvas id="avatar-preview-canvas" aria-label="3D avatar preview"></canvas><div class="avatar-preview-loader">Loading avatar…</div></div>
+        <button class="redraw-avatar" type="button" id="avatar-reset-view">Redraw</button>
+        <div class="equipped-heading">Wearing</div><div class="equipped-items" id="equipped-items"></div>
+      </aside>
+      <section class="avatar-content" aria-label="Avatar inventory">
+      <nav class="category-tabs" aria-label="Categories">
+        <button class="active" data-category="Recent">Recent</button>
+        <button data-category="Clothing">Clothing</button>
+        <button data-category="Body">Body</button>
+        <button data-category="Animations">Animations</button>
+        <button data-category="Outfits">Outfits</button>
+        <button data-category="Costumes">Costumes</button>
+      </nav>
+      <nav class="subcategories" aria-label="Subcategories"></nav>
+      <ol class="breadcrumb-container"><li class="category-title">Recent</li><li class="breadcrumb-arrow" aria-hidden="true">›</li><li class="breadcrumb-current">All</li></ol>
+      <span class="item-count" hidden></span>
+      <div class="item-grid" aria-live="polite"></div>
+      <p class="empty-state" hidden>No items in this category.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

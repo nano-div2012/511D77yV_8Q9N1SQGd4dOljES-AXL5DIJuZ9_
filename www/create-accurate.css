@@ -1,0 +1,576 @@
+/* Supplemental visual styling for the existing Studio editor. */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#d3d3d3;color:#1e1e1e;font:12px "Arial",sans-serif}
+.studio-titlebar{height:25px;min-height:25px;gap:5px;padding:0 8px;background:#f4f4f4;border-bottom:1px solid #b8b8b8}
+.studio-brand{width:17px;min-width:17px;height:18px;gap:0}
+.studio-brand img{width:16px;height:16px}
+.studio-titlebar #game-name{width:255px;height:21px;padding:0 2px;border:0;background:transparent;color:#222;font-size:12px;font-weight:500}
+.title-suffix{margin-left:-255px;padding-left:258px;white-space:nowrap;color:#202020;pointer-events:none}
+.top-saved{display:none}
+.window-actions{display:flex;height:100%;margin-left:auto}
+.window-actions button{width:42px;border:0;background:transparent;color:#333;font-size:15px}
+.window-actions button:last-child:hover{background:#c42b1b;color:#fff}
+.ribbon{height:132px;min-height:132px;background:#f6f6f6;border-bottom:1px solid #aeb2b5}
+.ribbon-tabs{height:31px;padding:0 7px;gap:0;background:#f1f1f1}
+.tab{height:31px;padding:0 11px;border-radius:0;color:#383838;font-size:11px}
+.tab.selected{background:#fafafa;border-bottom:2px solid #1596dc;color:#156da2}
+.quick-action{width:23px;height:24px;margin:0 1px;border:0;background:transparent;color:#63747d;font-size:18px}
+.quick-action:hover{background:#e2eef4}
+.tab.file-tab{padding:0 10px}
+.publish-ribbon{height:23px;margin-right:7px;padding:0 9px;border:1px solid #aebdc7;border-radius:2px;background:#e8f3fa;color:#215b7b;font-size:11px;cursor:pointer}
+.exit{padding:4px 8px;color:#4b4b4b}
+.tool-row{height:101px;min-height:101px;align-items:stretch;gap:0;padding:3px 6px 0;overflow:hidden}
+.ribbon-group{position:relative;display:flex;height:96px;flex-direction:column;justify-content:space-between;padding:2px 6px 13px;border-right:1px solid #d4d4d4}
+.ribbon-group>label{position:absolute;right:0;bottom:0;left:0;height:13px;text-align:center;color:#5a5a5a;font-size:9px}
+.ribbon-buttons{display:flex;height:72px;align-items:flex-start;gap:2px}
+.ribbon-icon,.large-ribbon-icon{display:flex;min-width:37px;height:56px;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px;border:1px solid transparent;background:transparent;color:#3d464c;font-size:17px;cursor:pointer}
+.ribbon-icon small,.large-ribbon-icon small{max-width:58px;color:#40464b;font-size:9px;line-height:11px;white-space:nowrap}
+.ribbon-icon:hover,.large-ribbon-icon:hover{border-color:#bfd8e7;background:#eaf5fb}
+.clipboard-group .ribbon-buttons{display:grid;grid-template-columns:repeat(2,36px);grid-template-rows:repeat(2,32px);height:67px}
+.clipboard-group .ribbon-icon{height:32px;font-size:14px}
+.clipboard-group .ribbon-icon small{font-size:8px}
+.transform-group .ribbon-buttons{display:grid;grid-template-columns:repeat(4,42px);grid-template-rows:repeat(2,33px)}
+.transform-group .tool{display:flex;min-width:42px;height:32px;align-items:center;justify-content:flex-start;gap:3px;padding:1px 4px;border:1px solid transparent;font-size:9px}
+.transform-group .tool b{font-size:17px}
+.transform-group .tool small{font-size:9px}
+.transform-group .tool:hover,.transform-group .tool.active{border-color:#c4dbea;background:#e4f2fa}
+.transform-group .ribbon-icon{height:32px;flex-direction:row;gap:3px;font-size:13px}
+.transform-group .ribbon-icon small{font-size:9px}
+.terrain-group .large-ribbon-icon{min-width:48px;height:61px;font-size:27px}
+.terrain-group .large-ribbon-icon small{white-space:normal;text-align:center}
+.insert-group .large-ribbon-icon{min-width:43px;height:61px;font-size:23px}
+.edit-group .ribbon-buttons{align-items:center;flex-wrap:wrap;width:194px}
+.edit-group .ribbon-icon{height:34px;flex-direction:row;gap:4px}
+.edit-group .ribbon-icon small{font-size:9px}
+.edit-group .snap-label{gap:3px;font-size:9px}
+.edit-group .snap-label input{width:35px;height:19px;font-size:10px}
+.test-group .large-ribbon-icon{min-width:42px;height:61px}
+.settings-group .large-ribbon-icon{width:62px;height:61px}
+.play-action{background:#f8f8f8;color:#3f474c}
+.play-action:hover{background:#e7f4fb}
+.studio-workspace{height:calc(100% - 204px);min-height:0;grid-template-columns:25% minmax(250px,1fr) 21.5%;grid-template-rows:minmax(0,1fr) 24px;gap:0;padding:0;background:#bfc3c6}
+.studio-workspace>.left-docks,.studio-workspace>.viewport-wrap,.studio-workspace>.right-panels{grid-row:1}
+.studio-workspace>.left-docks{grid-column:1}
+.studio-workspace>.viewport-wrap{grid-column:2}
+.studio-workspace>.right-panels{grid-column:3}
+.studio-workspace>.command-bar{grid-row:2;grid-column:1 / -1}
+.left-docks{display:grid;min-width:0;min-height:0;grid-template-rows:1.06fr .94fr;gap:3px;padding:3px 3px 3px 0}
+.panel{border:1px solid #aeb2b5;background:#f8f8f8}
+.dock-title{height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 5px;background:#f1f1f1;border-bottom:1px solid #c8c8c8;color:#383838;font-size:11px}
+.dock-title>div{display:flex;align-items:center}
+.dock-title .panel-dots,.dock-close{width:19px;height:18px;padding:0;border:0;background:transparent;color:#555;font-size:12px}
+.game-dock,.toolbox{display:flex;min-height:0;flex-direction:column;overflow:hidden}
+.place-heading{height:24px;display:flex;align-items:center;gap:5px;padding:0 6px;border-bottom:1px solid #ddd;font-size:11px}
+.place-heading button{margin-left:auto;border:0;background:transparent;color:#777}
+.place-tree{min-height:0;flex:1;overflow:auto;padding:4px 5px}
+.place-tree button{width:100%;height:19px;display:flex;align-items:center;gap:5px;padding:0 4px;border:0;background:transparent;text-align:left;color:#353535;font-size:11px}
+.place-tree button:hover,.service-tree button:hover{background:#e3eff8}
+.place-tree .place-child{padding-left:30px}
+.import-button{height:32px;margin:5px 6px 6px;border:1px solid #bfc6cb;border-radius:2px;background:#fff;color:#4183a5;font-size:11px}
+.toolbox-tabs{height:33px;display:flex;justify-content:space-around;border-bottom:1px solid #d2d2d2}
+.toolbox-tabs button{width:25%;border:0;border-bottom:2px solid transparent;background:transparent;color:#53616a;font-size:16px}
+.toolbox-tabs button.active{border-bottom-color:#1697d4;color:#197fae}
+.toolbox-filters{height:31px;display:flex;gap:3px;padding:3px 5px}
+.toolbox-filters select{width:77px;border:1px solid #c6c6c6;border-radius:2px;background:#fff;font-size:10px}
+.toolbox-filters input{min-width:0;flex:1;border:1px solid #c6c6c6;border-radius:2px;padding:0 5px;font-size:10px}
+.toolbox-filters>button{width:25px;border:1px solid #c6c6c6;background:#fff}
+.asset-cards{height:85px;display:flex;gap:3px;overflow:hidden;padding:4px 5px 1px}
+.asset-card{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:2px;border:1px solid transparent;background:transparent;color:#427184;font-size:9px}
+.asset-card:hover{border-color:#b7d7e8;background:#edf7fc}
+.asset-preview{height:61px;width:100%;display:grid;place-items:center;background:#fdfdfd;color:#4f6a78;font-size:34px}
+.spawn-preview{color:#259654}.tree-preview{color:#145b37}.sphere-preview{color:#aab3bb;text-shadow:2px 3px 3px #555}
+.toolbox .shape-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:2px 5px;overflow:auto}
+.toolbox .shape-grid button{height:48px;gap:0;font-size:9px}
+.toolbox .shape-icon{font-size:17px}
+.toolbox .shape-icon.wedge{font-size:20px}
+.toolbox-bottom{height:24px;display:flex;align-items:center;gap:3px;margin-top:auto;padding:0 4px;border-top:1px solid #d4d4d4;font-size:9px}
+.bg-choice{height:18px;padding:0 5px;border:1px solid #bcbcbc;background:#fff;font-size:9px}
+.bg-choice.active{background:#d6efff;color:#2379a6}
+.bg-choice.dark{background:#222;color:#fff}
+.viewport-wrap{min-width:0;min-height:0;display:flex;flex-direction:column;border:0;border-left:1px solid #a7aaad;border-right:1px solid #a7aaad;background:#777}
+.document-tab{height:23px;min-height:23px;display:flex;align-items:center;gap:6px;padding:0 8px;border-bottom:1px solid #b4b4b4;background:#ededed;color:#333;font-size:11px}
+.document-tab>span:first-child{color:#7b8e9c}
+.document-tab button{margin-left:auto;border:0;background:transparent;color:#666}
+.document-unsaved{color:#aaa;font-size:8px}
+#viewport{position:relative;flex:1;min-height:0;overflow:hidden;background:#626064}
+#viewport canvas{display:block;width:100%;height:100%;outline:none}
+.viewport-label{display:none}
+.viewport-hint{position:absolute;z-index:2;left:5px;bottom:4px;padding:3px 5px;background:#29272a99;color:#eee;font-size:9px;pointer-events:none}
+#viewport-gizmo{position:absolute;z-index:4;top:9px;left:12px;width:77px;height:77px;touch-action:none;cursor:grab;opacity:.9}
+#viewport-gizmo:active{cursor:grabbing}
+#gizmo-svg{width:100%;height:100%;overflow:visible}
+.gizmo-axes line{stroke-width:3}
+#axis-x{stroke:#eb5555}#axis-y{stroke:#65bc64}#axis-z{stroke:#4e83df}
+.gizmo-cube path{fill:#c6c9cb;stroke:#96999c;stroke-width:1}
+.gizmo-cube text{fill:#6f7478;font-size:7px;text-anchor:middle}
+.gizmo-label{font:bold 10px Arial;cursor:pointer;paint-order:stroke;stroke:#fff;stroke-width:2px}
+.axis-red{fill:#d84545}.axis-green{fill:#319947}.axis-blue{fill:#3c6bc5}
+.viewport-footer{display:none}
+.viewport-footer span:first-child{min-width:100px}
+.viewport-footer span:nth-child(2){margin-left:auto}
+.command-bar{height:25px;min-height:25px;display:flex;align-items:center;gap:4px;padding:0 5px;border-top:1px solid #b8b8b8;background:#f5f5f5;color:#666}
+.command-prompt{font-size:16px;color:#777}
+.command-bar input{min-width:0;flex:1;height:20px;border:0;outline:0;background:transparent;font-size:10px}
+.right-panels{min-height:0;grid-template-rows:minmax(0,1fr) 22px;gap:0;padding:3px 0 3px 3px}
+.explorer,.properties{min-height:0;display:flex;flex-direction:column}
+.right-panels>.explorer,.right-panels>.properties{grid-row:1;grid-column:1}
+.right-panels>.properties{display:none}
+.right-panels.show-properties>.explorer{display:none}
+.right-panels.show-properties>.properties{display:flex}
+.right-panels>.dock-tabs{grid-row:2;grid-column:1}
+.explorer-filter{height:22px;min-height:22px;margin:4px 5px;border:1px solid #c9c9c9;padding:0 5px;font-size:10px}
+.service-tree{min-height:0;flex:1;overflow:auto;padding:0 4px}
+.service-tree button{width:100%;height:19px;display:flex;align-items:center;gap:5px;padding:0 4px;border:0;background:transparent;text-align:left;color:#333;font-size:10px;white-space:nowrap}
+.service-tree button span:first-child{width:13px;color:#5484a2;text-align:center}
+.service-tree .workspace-icon{color:#b77e2b}
+.workspace-children{padding-left:13px}
+.workspace-children .model-node{padding-left:3px}
+.explorer-list{max-height:none;overflow:visible;padding:0 0 1px 17px}
+.explorer-list .object-row{height:18px;font-size:10px}
+.service-list{padding-top:1px}
+.dock-tabs{height:22px;min-height:22px;display:flex;border-top:1px solid #c8c8c8;background:#efefef}
+.dock-tabs button{min-width:58px;padding:0 8px;border:0;border-right:1px solid #d0d0d0;background:transparent;color:#555;font-size:10px}
+.dock-tabs button.active{background:#fff}
+.properties .property-content{height:auto;min-height:0;flex:1;padding:5px 7px}
+.properties .prop-row{grid-template-columns:71px minmax(0,1fr);margin:3px 0;font-size:9px}
+.properties .prop-row input,.properties .prop-row select{height:20px;font-size:10px}
+.studio-titlebar #publish{display:none}
+#game-name::placeholder{color:#222;opacity:1}
+#play-overlay{position:fixed;inset:0;z-index:20;background:#10182088;display:grid;place-items:center}
+#play-overlay[hidden]{display:none}
+#new-experience,#thumbnail-button{display:none!important}
+/* Compact Explorer controls and the draggable 3D orientation cube. */
+.explorer-filter{height:20px!important;min-height:20px!important;margin:3px 4px!important;padding:0 5px!important;font:9px "Segoe UI",Arial,sans-serif!important;letter-spacing:0!important}
+.explorer-filter::placeholder{font-size:9px;opacity:.78}
+.explorer-instance{position:relative;display:flex;align-items:center;min-width:0}
+.explorer-instance .object-row{flex:1;min-width:0;padding-right:22px}
+.explorer-instance .object-row span{overflow:hidden;text-overflow:ellipsis}
+.insert-child{position:absolute;right:1px;top:1px;width:17px;height:16px;padding:0;border:0;border-radius:2px;background:#e5e5e5;color:#424242;font:14px/15px "Segoe UI",Arial,sans-serif;opacity:0;cursor:pointer}
+.explorer-instance:hover .insert-child,.explorer-instance:focus-within .insert-child{opacity:1}
+.insert-child:hover{background:#d3e8f6;color:#17699c}
+.instance-insert-menu{position:absolute;z-index:12;left:20px;top:1px;min-width:112px;padding:3px;background:#fff;border:1px solid #aaa;box-shadow:0 2px 7px #0003}
+.instance-insert-menu button{display:block;width:100%;height:22px;padding:0 7px;border:0;background:#fff;text-align:left;font:10px "Segoe UI",Arial,sans-serif;color:#333;cursor:pointer}
+.instance-insert-menu button:hover{background:#dceefa}
+#viewport-gizmo{width:95px;height:95px;perspective:240px;touch-action:none;cursor:grab;overflow:visible}
+#viewport-gizmo:active{cursor:grabbing}
+.gizmo-cube-3d{position:absolute;left:34px;top:34px;width:28px;height:28px;transform-style:preserve-3d;transition:transform .08s linear}
+.gizmo-face{position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;padding:0;border:1px solid #73777a;background:linear-gradient(145deg,#f1f2f3,#c4c8ca);color:#4c5358;font:700 8px "Segoe UI",Arial,sans-serif;backface-visibility:hidden;cursor:pointer}
+.gizmo-face:hover{background:#d9eaf6;color:#1670a6}
+.face-front{transform:translateZ(14px)}.face-back{transform:rotateY(180deg) translateZ(14px)}.face-right{transform:rotateY(90deg) translateZ(14px)}.face-left{transform:rotateY(-90deg) translateZ(14px)}.face-top{transform:rotateX(90deg) translateZ(14px);background:#d9dcde}.face-bottom{transform:rotateX(-90deg) translateZ(14px)}
+.gizmo-axis{position:absolute;z-index:2;width:17px;height:17px;padding:0;border:1px solid #fff;border-radius:50%;color:#fff;font:700 10px/15px "Segoe UI",Arial,sans-serif;text-align:center;cursor:pointer;box-shadow:0 1px 2px #3335}
+.gizmo-axis.x{right:8px;top:51px;background:#d9534f}.gizmo-axis.y{left:39px;top:5px;background:#61a85b}.gizmo-axis.z{left:8px;top:57px;background:#3985c4}
+.child-instance{margin-left:18px}
+
+/* Final Studio interaction details */
+.studio-page.launcher-open>#game-settings-overlay{display:grid!important}
+.insert-child{right:3px!important;top:50%!important;width:17px!important;height:17px!important;padding:0!important;transform:translateY(-50%);border:0!important;border-radius:50%!important;background:#dedede!important;color:#484848!important;font:14px/17px "Segoe UI",Arial,sans-serif!important}
+.insert-child:hover{background:#cfd2d4!important;color:#34383b!important}
+.explorer-instance .object-row{padding-right:25px!important}
+.explorer-instance .object-row span{display:block!important;min-width:0!important;flex:1 1 auto!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.instance-insert-menu{max-height:70vh;overflow:auto;min-width:154px}
+.instance-context-menu{position:fixed;z-index:420;min-width:132px;padding:3px;border:1px solid #aaa;background:#f5f5f5;box-shadow:0 3px 9px #0004}
+.instance-context-menu button{display:block;width:100%;height:24px;padding:0 9px;border:0;background:transparent;text-align:left;color:#30363a;font:11px StudioSource,"Segoe UI",Arial,sans-serif;cursor:pointer}
+.instance-context-menu button:hover{background:#dceefa}
+
+/* Keep Explorer and Properties docked together, as in the Studio layout. */
+.right-panels{grid-template-rows:minmax(0,1.05fr) minmax(0,.95fr)!important;gap:3px!important;padding:3px 0 3px 3px!important}
+.right-panels>.explorer{grid-row:1;grid-column:1;display:flex;min-height:0;flex-direction:column}
+.right-panels>.properties{grid-row:2;grid-column:1;display:flex;min-height:0;flex-direction:column}
+.right-panels>.dock-tabs{display:none!important}
+.properties .property-content{min-height:0;overflow:auto}
+
+/* Match the 11 px Workspace row across the Studio controls. */
+.studio-page:not(.launcher-open) .studio-titlebar,
+.studio-page:not(.launcher-open) .studio-titlebar input,
+.studio-page:not(.launcher-open) .ribbon,
+.studio-page:not(.launcher-open) .ribbon button,
+.studio-page:not(.launcher-open) .ribbon small,
+.studio-page:not(.launcher-open) .place-meta-bar,
+.studio-page:not(.launcher-open) .place-meta-bar input,
+.studio-page:not(.launcher-open) .place-meta-bar select,
+.studio-page:not(.launcher-open) .place-meta-bar button,
+.studio-page:not(.launcher-open) .document-tab,
+.studio-page:not(.launcher-open) .viewport-footer,
+.studio-page:not(.launcher-open) .dock-title,
+.studio-page:not(.launcher-open) .service-tree button,
+.studio-page:not(.launcher-open) .explorer-filter,
+.studio-page:not(.launcher-open) .explorer-filter::placeholder,
+.studio-page:not(.launcher-open) .explorer-list .object-row,
+.studio-page:not(.launcher-open) .properties,
+.studio-page:not(.launcher-open) .properties input,
+.studio-page:not(.launcher-open) .properties select,
+.studio-page:not(.launcher-open) .properties label,
+.studio-page:not(.launcher-open) .command-bar,
+.studio-page:not(.launcher-open) .command-bar input{font-size:11px!important}
+.studio-page:not(.launcher-open) .properties #script-source,
+.studio-page:not(.launcher-open) .script-help,
+.studio-page:not(.launcher-open) .script-label{font-size:11px!important}
+.ribbon-art{max-width:32px;max-height:32px}
+.transform-group .tool .ribbon-art{width:32px;height:32px;max-width:32px;max-height:32px}
+.service-tree button.selected{background:#cce4f4;color:#075d91}
+.properties .prop-row>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#333}
+.active-place-title{min-width:0;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#34383b;font-size:11px;font-weight:600}
+.place-meta-bar{gap:6px}
+.settings-overlay{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#0005}
+.settings-overlay[hidden]{display:none!important}
+.settings-dialog{width:min(460px,calc(100vw - 28px));padding:0;background:#f7f7f7;border:1px solid #aaa;box-shadow:0 8px 28px #0005;color:#292929}
+.settings-dialog>header{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-bottom:1px solid #c9c9c9;background:#ededed;font-size:12px}
+.settings-dialog>header button{width:24px;height:24px;border:0;background:transparent;color:#555;font-size:18px;cursor:pointer}
+.settings-dialog form{display:grid;gap:12px;padding:16px}
+.settings-dialog form>label{display:grid;gap:5px;color:#4c5257;font-size:11px}
+.settings-dialog input,.settings-dialog textarea,.settings-dialog select{width:100%;min-height:28px;padding:5px 7px;border:1px solid #b8bdc1;border-radius:2px;background:white;color:#252525;font:11px StudioSource,"Segoe UI",Arial,sans-serif}
+.settings-dialog textarea{min-height:84px;resize:vertical}
+.settings-actions{display:flex;justify-content:flex-end;gap:7px;padding-top:4px}
+.settings-actions button{height:27px;padding:0 12px;border:1px solid #b7bdc1;border-radius:2px;background:white;color:#333;font:11px StudioSource,"Segoe UI",Arial,sans-serif;cursor:pointer}
+.settings-actions .primary{border-color:#007fbb;background:#078bd0;color:white}
+.project-entry{position:relative;min-width:0}
+.project-entry .project-card{width:100%;height:100%}
+.project-card-edit{position:absolute;right:7px;top:7px;width:27px;height:23px;border:1px solid #bfc4c8;border-radius:3px;background:#fff;color:#4c5358;font:13px Arial,sans-serif;opacity:0;cursor:pointer}
+.project-entry:hover .project-card-edit,.project-card-edit:focus{opacity:1}
+.insert-child{right:3px;top:50%;width:17px;height:17px;transform:translateY(-50%);border-radius:50%;background:#dedede;color:#484848;font:14px/16px "Segoe UI",Arial,sans-serif}
+.explorer-instance .object-row{min-width:0;padding-right:26px}
+.explorer-instance .object-row span{display:block;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toolbox .asset-card,.toolbox .shape-grid button{transition:background-color .12s,color .12s,border-color .12s}
+.toolbox[data-asset-bg="white"] .asset-card,.toolbox[data-asset-bg="white"] .shape-grid button{background:#fff;color:#3d454b}
+.toolbox[data-asset-bg="black"] .asset-card,.toolbox[data-asset-bg="black"] .shape-grid button{background:#26292c;color:#eceff1;border-color:#4c5257}
+
+/* Properties dock: compact, searchable categories like the Studio panel. */
+.properties-filter{display:block;flex:0 0 22px;height:22px;min-height:22px;margin:3px 5px 4px;padding:0 6px;border:1px solid #bfc3c6;border-radius:2px;background:#fff;color:#303438;font:10px "Segoe UI",Arial,sans-serif}
+.properties-filter::placeholder{color:#777;font-size:10px}
+.properties .property-content{padding:2px 5px 8px;font-family:"Segoe UI",Arial,sans-serif}
+.properties .prop-section{margin:0 0 2px}
+.properties .prop-category{width:100%;height:20px;display:flex;align-items:center;gap:4px;padding:0 3px;border:0;border-bottom:1px solid #dedede;background:#f0f0f0;color:#34383b;text-align:left;font:600 10px "Segoe UI",Arial,sans-serif;cursor:pointer}
+.properties .prop-category:hover{background:#e8e8e8}
+.properties .prop-chevron{width:9px;color:#697177;font:10px "Segoe UI",Arial,sans-serif}
+.properties .prop-category-content{padding:2px 4px 4px}
+.properties .prop-category-content[hidden]{display:none}
+.properties .prop-row{grid-template-columns:72px minmax(0,1fr);gap:4px;min-height:20px;margin:1px 0;color:#34383b;font:10px "Segoe UI",Arial,sans-serif}
+.properties .prop-row>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.properties .prop-row>span:last-child{font-family:"Segoe UI",Arial,sans-serif}
+.properties .prop-row input:not([type=checkbox]):not([type=color]),.properties .prop-row select{height:19px;padding:1px 4px;border-color:#c6c9cb;border-radius:1px;font:10px "Segoe UI",Arial,sans-serif}
+.properties .prop-row input:disabled{background:#f0f0f0;color:#666}
+.properties .prop-row input[type=checkbox]{width:13px;height:13px;margin:2px 0}
+.properties .vector-row{gap:2px}
+.properties .vector-row input{min-width:0}
+.color-property{display:flex;align-items:center;gap:5px;min-width:0}
+.properties .color-property input[type=color]{width:24px;min-width:24px;height:17px;padding:1px;border:1px solid #b9b9b9;border-radius:1px}
+.properties .color-property>span{font:10px "Segoe UI",Arial,sans-serif;color:#34383b}
+.properties .empty-properties{padding:5px;color:#73787c;font:10px/1.45 "Segoe UI",Arial,sans-serif}
+.project-card-delete{position:absolute;left:7px;top:7px;width:23px;height:23px;border:1px solid #bfc4c8;border-radius:3px;background:#fff;color:#50565a;font:17px/18px "Segoe UI",Arial,sans-serif;opacity:0;cursor:pointer}
+.project-entry:hover .project-card-delete,.project-card-delete:focus{opacity:1}
+.studio-page:not(.launcher-open) .properties,.studio-page:not(.launcher-open) .properties input,.studio-page:not(.launcher-open) .properties select,.studio-page:not(.launcher-open) .properties button,.studio-page:not(.launcher-open) .properties label{font-family:"Segoe UI",Arial,sans-serif!important}
+.start-actions #start-surface-demo{border-color:#bac1c5;background:#fff;color:#343a3e;font-weight:600}
+#test-gui{position:absolute;z-index:7;inset:0;overflow:hidden;pointer-events:none}
+#test-gui[hidden]{display:none}
+.test-screen-gui{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.test-screen-gui>*{pointer-events:auto}
+.test-gui-frame,.test-gui-scrolling{position:absolute;box-sizing:border-box;overflow:hidden;border:1px solid #ffffff35}
+.test-gui-text{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;line-height:1.12;white-space:pre-wrap;overflow:hidden}
+.test-gui-button{border:1px solid #ffffff85;border-radius:3px;cursor:pointer;font-family:"Segoe UI",Arial,sans-serif}
+.toolbox[data-asset-bg="none"] .asset-card,.toolbox[data-asset-bg="none"] .shape-grid button{background:transparent;color:#42484f}
+.toolbox[data-asset-bg="black"] .asset-preview{background:#353a3e;color:#d5d9dc}
+.toolbox[data-asset-bg="none"] .asset-preview{background:transparent}
+.toolbox .bg-choice{min-width:34px;padding:0 5px;border:1px solid #c4c8cb;border-radius:2px;background:#fff;color:#42484f;font:10px StudioSource,"Segoe UI",Arial,sans-serif;cursor:pointer}
+.toolbox .bg-choice.dark{background:#45494c;color:#fff}
+.toolbox .bg-choice.active{outline:1px solid #1686c0;outline-offset:-2px}
+.test-group .play-action{background:#00a2ff;color:#fff}
+.studio-page.testing .test-group .play-action{background:#d8dadd;color:#777}
+.test-group #stop-play{border-radius:2px;color:#8e2929}
+.test-group #stop-play .ribbon-art{filter:sepia(1) saturate(7) hue-rotate(320deg)}
+.studio-page.testing .test-group #stop-play{background:#f4dddd;border:1px solid #d99292}
+.ribbon-group .ribbon-art{max-width:32px;max-height:32px;object-fit:contain;flex-shrink:0}
+.model-snapping-group .ribbon-buttons{align-items:center;gap:4px;padding:0 4px}.model-snapping-group .snap-label{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px}.model-snapping-group .snap-label input{width:42px;height:22px}.model-pivot-group .ribbon-buttons,.model-parts-group .ribbon-buttons{align-items:center}.model-solid-group .ribbon-buttons{align-items:center}.model-solid-group .large-ribbon-icon{min-width:42px}.test-clients-group .large-ribbon-icon{min-width:55px}
+.ribbon-tabs{overflow:visible}
+.service-add{display:inline-block!important;width:17px!important;flex:0 0 17px!important;margin-left:auto;color:#555!important;text-align:center!important;font:13px/16px "Segoe UI",Arial,sans-serif!important;opacity:0;cursor:pointer}
+.service-tree button:hover .service-add,.service-tree button:focus .service-add{opacity:1}
+.service-children{height:auto!important;min-height:0;padding-left:17px!important}
+.service-children .explorer-instance{height:18px}
+.service-add{display:inline-block!important;width:17px!important;flex:0 0 17px!important;margin-left:auto;color:#555!important;text-align:center!important;font:13px/16px "Segoe UI",Arial,sans-serif!important;opacity:0;cursor:pointer}
+.service-tree button:hover .service-add,.service-tree button:focus .service-add{opacity:1}
+.service-children{height:auto!important;min-height:0;padding-left:17px!important}
+.service-children .explorer-instance{height:18px}
+@media(max-width:900px){.studio-workspace{grid-template-columns:23% minmax(220px,1fr) 24%}.ribbon-group{padding-right:3px;padding-left:3px}.settings-group{display:none}.asset-cards{height:65px}}
+@media(max-width:650px){.studio-titlebar #game-name{width:170px}.title-suffix{margin-left:-170px;padding-left:173px}.ribbon{height:110px;min-height:110px}.tool-row{height:79px;min-height:79px;overflow-x:auto}.ribbon-group{height:76px}.studio-workspace{height:calc(100% - 135px);grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 24px}.left-docks,.right-panels{display:none}.studio-titlebar .window-actions{display:none}}
+@font-face{font-family:StudioSource;src:url("assets/fonts/source-sans-3.ttf") format("truetype");font-style:normal;font-weight:400 600;font-display:swap}
+html,body,.studio-page,.studio-titlebar,.ribbon,.panel,.studio-workspace,.service-tree,.place-tree,.command-bar,.tool-row,.ribbon-tabs{font-family:StudioSource,"Source Sans Pro",Arial,sans-serif!important}
+.studio-titlebar #game-name,.toolbox-filters input,.toolbox-filters select,.explorer-filter,.command-bar input,.property-content input,.property-content select{font-family:StudioSource,"Source Sans Pro",Arial,sans-serif!important}
+.ui-instance-icon{width:16px;height:16px;flex:0 0 16px;object-fit:contain;image-rendering:auto}
+.tree-caret{width:10px!important;flex:0 0 10px;color:#656565!important;font:10px Arial,sans-serif;text-align:center}
+.service-tree button{gap:4px}
+.service-tree .ui-instance-icon{width:16px;height:16px;flex-basis:16px;margin-left:-3px}
+.service-tree button span:last-child{width:auto;color:inherit;text-align:left}
+.workspace-children{padding-left:13px}
+.workspace-children button{padding-left:4px}
+.workspace-children .model-node{padding-left:4px}
+.explorer-list .object-row{gap:4px;padding-left:4px}
+.explorer-list .ui-instance-icon{width:16px;height:16px}
+.place-tree button{gap:4px}
+.place-tree .tree-caret{width:10px}
+.place-heading .ui-instance-icon{margin-right:1px}
+.document-tab>.ui-instance-icon{width:16px;height:16px}
+.ribbon-art{width:31px;height:31px;object-fit:contain;image-rendering:auto;flex:0 0 auto}
+.ribbon-art.small{width:19px;height:19px}
+.transform-group .tool{flex-direction:column;justify-content:center;gap:0;padding:0}
+.transform-group .tool .ribbon-art{width:26px;height:24px}
+.transform-group .tool small{line-height:10px}
+.clipboard-group .ribbon-art.small{width:19px;height:19px}
+.terrain-group .ribbon-art{width:34px;height:34px}
+.insert-group .ribbon-art,.test-group .ribbon-art,.settings-group .ribbon-art{width:32px;height:32px}
+.ribbon-icon,.large-ribbon-icon,.transform-group .tool{font-family:Arial,sans-serif!important}
+/* 2021 ribbon measurements and type scale */
+.studio-titlebar{height:22px;min-height:22px;gap:2px;padding:0 3px}
+.studio-brand{width:17px;min-width:17px;height:18px}
+.studio-brand img{width:17px;height:17px}
+.studio-titlebar #game-name{width:auto;height:20px;min-width:52px;max-width:280px;padding:0 1px;font-size:11px;font-weight:400;letter-spacing:-.2px}
+.title-suffix{margin:0;padding:0;white-space:nowrap;font-size:11px;letter-spacing:-.2px}
+.window-actions button{width:25px;font-size:13px}
+.ribbon{height:134px;min-height:134px}
+.ribbon-tabs{position:relative;height:22px;padding:0;background:#f5f5f5;gap:0;overflow:visible}
+.tab{height:22px;min-width:0;padding:0 11px;border:0;border-radius:0;font-size:11px;font-weight:400;letter-spacing:.05px}
+.tab.selected{border-bottom:0;background:#f8f8f8;color:#2875a8}
+.tab.file-tab{width:49px;padding:0 0 0 10px;text-align:left}
+.quick-action{display:grid;width:22px;height:21px;place-items:center;margin:0;border:0;background:transparent;padding:1px}
+.quick-action img{width:18px;height:18px;object-fit:contain}
+.quick-action:hover{background:#e7eef4}
+.quick-find{width:26px;margin-right:8px}
+.ribbon-tabs .tab.selected{margin-left:0;padding-left:9px;padding-right:9px}
+.ribbon-tabs .tab:not(.file-tab){padding-right:10px;padding-left:10px}
+.ribbon-spacer{flex:1}
+.whats-new{height:21px;margin:0 3px 0 0;padding:0 7px;border:0;background:#08a3e7;color:#fff;font:11px StudioSource,Arial,sans-serif;white-space:nowrap}
+.top-help,.top-share{width:21px;height:21px;display:grid;place-items:center;padding:1px;border:0;background:transparent}
+.top-help img,.top-share img{width:18px;height:18px;object-fit:contain}
+.account-label{padding:0 1px;color:#252525;font-size:11px;white-space:nowrap}
+.account-menu{padding:0 4px;color:#555;font-size:10px}
+.file-menu{display:none;position:absolute;z-index:20;top:21px;left:0;width:225px;padding:4px;background:#f5f5f5;border:1px solid #a9a9a9;box-shadow:0 4px 10px #0003}
+.file-menu.open{display:block}
+.file-menu .file-publish{width:100%;height:28px;padding:0 12px;border:0;background:transparent;color:#242424;text-align:left;font:12px StudioSource,Arial,sans-serif}
+.file-menu .file-publish:hover{background:#dceefa}
+.publish-ribbon,.exit{display:none!important}
+.tool-row{height:112px;min-height:112px;gap:0;padding:3px 0 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.ribbon-group{height:108px;min-height:108px;flex-shrink:0;padding:2px 5px 13px}
+.ribbon-group>label{height:14px;font-size:10px;line-height:14px}
+.ribbon-buttons{height:82px;gap:0}
+.ribbon-icon,.large-ribbon-icon{min-width:0;height:70px;gap:1px;padding:1px 2px}
+.ribbon-icon small,.large-ribbon-icon small{font-size:10px;line-height:12px}
+.clipboard-group{flex:0 0 123px;width:123px}
+.clipboard-group .ribbon-buttons{height:82px;display:grid;grid-template-columns:44px 62px;grid-template-rows:repeat(3,25px);gap:0}
+.clipboard-group .ribbon-icon{height:25px;flex-direction:row;justify-content:flex-start;gap:3px;font-size:10px}
+.clipboard-group .ribbon-icon:first-child{grid-row:1/4;height:75px;flex-direction:column;justify-content:center;gap:3px}
+.clipboard-group .ribbon-icon small{font-size:9px}
+.transform-group{flex:0 0 265px;width:265px;padding-left:5px;padding-right:5px}
+.transform-group .ribbon-buttons{height:82px;display:grid;grid-template-columns:repeat(4,42px);grid-template-rows:repeat(2,37px);gap:0}
+.transform-group .tool{width:42px;min-width:42px;height:71px;grid-row:1/3;display:flex;flex-direction:column;justify-content:center;gap:0;padding:1px 2px}
+.transform-group .tool .ribbon-art{width:38px;height:42px}
+.transform-group .tool small{font-size:10px;line-height:13px}
+.transform-group .ribbon-icon{width:94px;height:34px;flex-direction:row;justify-content:flex-start;gap:4px;padding:1px 2px}
+.transform-group .ribbon-icon:nth-of-type(5){grid-column:5;grid-row:1}
+.transform-group .ribbon-icon:nth-of-type(6){grid-column:5;grid-row:2}
+.transform-group .ribbon-icon small{font-size:10px}
+.terrain-group{flex:0 0 58px;width:58px;padding:2px 2px 13px}
+.terrain-group .ribbon-buttons{justify-content:center}
+.terrain-group .large-ribbon-icon{width:54px;min-width:54px;height:78px}
+.terrain-group .ribbon-art{width:42px;height:43px}
+.insert-group{flex:0 0 230px;width:230px;padding:2px 2px 13px}
+.insert-group .ribbon-buttons{display:flex;justify-content:flex-start}
+.insert-group .large-ribbon-icon{width:45px;min-width:43px;height:78px;padding:0 1px}
+.insert-group .toolbox-ribbon{background:#e4e4e4}
+.insert-group .ribbon-art{width:42px;height:44px}
+.edit-group{flex:0 0 110px;width:110px;padding:2px 3px 13px}
+.edit-group .ribbon-buttons{width:104px;height:82px;display:grid;grid-template-columns:repeat(2,51px);grid-template-rows:repeat(3,25px);gap:0;align-items:center}
+.edit-group .ribbon-icon{height:25px;width:51px;min-width:51px;flex-direction:row;justify-content:flex-start;gap:3px;padding:0 1px}
+.edit-group .ribbon-icon small{font-size:10px}
+.edit-group .ribbon-art.small{width:18px;height:18px}
+.edit-group .snap-label{height:24px;min-width:50px;gap:2px;font-size:9px;white-space:nowrap}
+.edit-group .snap-label input{width:29px;height:18px;font-size:10px}
+.edit-group .delete-action{display:none}
+.test-group{flex:0 0 140px;width:140px;padding:2px 3px 13px}
+.test-group .ribbon-buttons{justify-content:center;gap:1px}
+.test-group .large-ribbon-icon{width:42px;min-width:42px;height:78px;padding:0}
+.test-group .ribbon-art{width:40px;height:44px}
+.settings-group{flex:0 0 124px;width:124px;padding:2px 2px 13px}
+.settings-group .ribbon-buttons{justify-content:center;gap:0}
+.settings-group .large-ribbon-icon{width:40px;min-width:38px;height:78px;padding:0 1px}
+.settings-group .ribbon-art{width:38px;height:42px}
+.settings-group .large-ribbon-icon small{font-size:9px;white-space:normal;text-align:center}
+.game-dock .dock-title,.explorer .dock-title,.properties .dock-title{height:22px;font-size:11px}
+.place-tree button{font-size:11px;height:19px}
+.service-tree button{height:19px;font-size:11px}
+.explorer-filter{height:21px;min-height:21px;margin:2px 4px;font-size:11px}
+.command-bar{height:22px;min-height:22px}
+@media(max-width:900px){.studio-titlebar #game-name{width:auto}.title-suffix{margin:0;padding:0}.ribbon-group{padding-right:3px;padding-left:3px}}
+.ribbon-tabs .quick-find{margin-right:8px}
+.ribbon-tabs .quick-action:nth-of-type(7){margin-right:1px}
+.tool-row{padding-top:0}
+.ribbon-group{height:112px;min-height:112px;padding:24px 5px 14px}
+.ribbon-group>label{bottom:0;height:14px;line-height:14px}
+.ribbon-buttons{height:74px}
+.ribbon-icon,.large-ribbon-icon{height:74px;justify-content:flex-start;padding-top:2px}
+.large-ribbon-icon .ribbon-art{margin-bottom:0}
+.clipboard-group .ribbon-buttons{height:74px;grid-template-rows:repeat(3,24px)}
+.clipboard-group .ribbon-icon{height:24px;padding-top:1px}
+.clipboard-group .ribbon-icon:first-child{height:72px;justify-content:flex-start;padding-top:3px}
+.transform-group .ribbon-buttons{height:74px;grid-template-rows:repeat(3,24px)}
+.transform-group .tool{height:74px;justify-content:flex-start;padding-top:1px}
+.transform-group .tool .ribbon-art{width:38px;height:40px}
+.transform-group .ribbon-icon{height:24px;width:94px;padding-top:0}
+.transform-group .ribbon-icon:nth-of-type(5){grid-column:5;grid-row:1}
+.transform-group .ribbon-icon:nth-of-type(6){grid-column:5;grid-row:2}
+.transform-group .join-surfaces{grid-column:5;grid-row:3;width:94px;background:#d8d8d8}
+.transform-group .join-surfaces .ribbon-art{width:18px;height:18px}
+.transform-group .join-surfaces small{font-size:9px}
+.terrain-group .large-ribbon-icon,.insert-group .large-ribbon-icon,.test-group .large-ribbon-icon,.settings-group .large-ribbon-icon{height:74px;justify-content:flex-start;padding-top:2px}
+.terrain-group .ribbon-art,.insert-group .ribbon-art,.test-group .ribbon-art,.settings-group .ribbon-art{width:38px;height:40px}
+.edit-group .ribbon-buttons{height:74px;width:100%;display:flex;flex-direction:column;align-items:stretch;gap:0}
+.edit-group .ribbon-icon{height:23px;width:100%;min-width:0;flex-direction:row;justify-content:flex-start;padding:0 1px}
+.edit-group .snap-label,.edit-group .delete-action{display:none!important}
+.edit-group .ribbon-art.small{width:19px;height:19px}
+.ribbon-tabs .quick-action.quick-find{width:34px;margin-right:8px}
+.studio-titlebar #game-name{min-width:62px;letter-spacing:-.25px}
+.studio-workspace{height:calc(100% - 198px)}
+.toolbox-tabs button{display:grid;place-items:center;min-width:0;padding:0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.toolbox-tabs{height:33px}
+.place-tree button{gap:4px}
+.place-tree .ui-instance-icon{width:16px;height:16px}
+.ui-instance-icon{image-rendering:auto}
+.ribbon-group{padding-top:26px}
+.ribbon-buttons{height:72px}
+.transform-group .ribbon-buttons{height:72px;grid-template-rows:repeat(3,24px)}
+.transform-group .tool{height:72px}
+.clipboard-group .ribbon-buttons{height:72px}
+.clipboard-group .ribbon-icon:first-child{height:72px}
+.clipboard-group .ribbon-art.small{width:17px;height:17px}
+.clipboard-group .ribbon-icon:first-child .ribbon-art{width:24px;height:29px}
+.transform-group .join-surfaces{height:24px}
+.edit-group .ribbon-buttons{height:72px}
+.terrain-group .ribbon-art,.insert-group .ribbon-art,.test-group .ribbon-art,.settings-group .ribbon-art{flex:0 0 auto}
+.studio-page:before{content:"";position:fixed;z-index:90;left:0;right:0;bottom:13px;height:30px;background:#fff;pointer-events:none}
+.studio-page:after{content:"";position:fixed;z-index:91;left:0;right:0;bottom:0;height:13px;background:#080808;pointer-events:none}
+.window-actions button{width:25px;flex:0 0 25px}
+.ribbon-tabs .quick-action.quick-find{width:34px;margin-right:8px}
+.studio-titlebar #game-name{min-width:68px}
+#viewport-gizmo{top:14px;left:12px;width:95px;height:95px}
+#gizmo-svg{overflow:visible}
+.gizmo-axes,.gizmo-cube{transform:scale(1.4);transform-origin:45px 45px}
+.gizmo-label{font-size:11px}
+
+/* Project launcher and editor metadata strip */
+.studio-page{font-family:"Segoe UI",Arial,sans-serif!important}
+.studio-page *{font-family:"Segoe UI",Arial,sans-serif!important}
+.studio-page.launcher-open>:not(#studio-start-screen){display:none!important}
+#studio-start-screen{display:none;position:fixed;inset:0;z-index:200;overflow:auto;background:#f5f6f7;color:#232527;font:14px "Segoe UI",Arial,sans-serif}
+.studio-page.launcher-open #studio-start-screen{display:block}
+.start-top{height:48px;display:flex;align-items:center;gap:14px;padding:0 22px;background:#fff;border-bottom:1px solid #d8dadd;font-size:15px;font-weight:600}
+.start-back{color:#4c5359;text-decoration:none;font-size:28px;line-height:1;font-weight:300}
+#start-account{margin-left:auto;font-size:12px;color:#6c747b;font-weight:400}
+.start-content{width:min(1120px,calc(100% - 64px));margin:50px auto}
+.start-content h1{margin:0 0 24px;font-size:24px;font-weight:600}
+.start-actions{display:flex;gap:8px;margin-bottom:22px}
+.start-actions button{height:36px;padding:0 16px;border:1px solid #b9c0c5;border-radius:3px;background:white;color:#25292d;font-size:13px;cursor:pointer}
+.start-actions #start-create{background:#00a2ff;border-color:#008bd6;color:white;font-weight:600}
+.project-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.project-card{padding:0;border:1px solid #d1d5d8;border-radius:4px;background:#fff;text-align:left;color:#25292d;overflow:hidden;cursor:pointer}
+.project-card:hover{border-color:#168bd2;box-shadow:0 2px 7px #0002}
+.project-thumb{height:132px;display:grid;place-items:center;background:#dfe4e7 center/cover no-repeat;color:#9ba4aa;font-size:32px}
+.project-card-name,.project-card-meta{display:block;padding:0 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.project-card-name{padding-top:11px;font-size:14px;font-weight:600}
+.project-card-meta{padding-top:4px;padding-bottom:12px;color:#737b80;font-size:11px}
+.place-meta-bar{height:32px;display:flex;align-items:center;gap:7px;padding:0 8px;background:#f5f5f5;border-bottom:1px solid #bdbdbd}
+.place-meta-bar input,.place-meta-bar select,.place-meta-bar button{height:23px;border:1px solid #bdbdbd;border-radius:2px;background:#fff;color:#252525;padding:0 7px;font-size:11px}
+.place-meta-bar #game-name{width:185px;flex:0 0 185px;font-weight:600}
+.place-meta-bar #game-description{width:min(330px,35vw);flex:0 1 330px}
+.place-meta-bar #visibility{width:80px}
+.place-meta-bar #thumbnail-button{display:block!important;white-space:nowrap;cursor:pointer}
+.place-meta-bar #top-saved-state{margin-left:auto;color:#62676b;font-size:10px}
+.studio-workspace{height:calc(100% - 188px);grid-template-columns:230px minmax(250px,1fr) 21.5%;}
+.left-docks{grid-template-rows:minmax(0,1fr)}
+.left-docks>.toolbox{min-height:0}
+.service-list>button[aria-expanded="true"]{background:#e6eef3}
+.service-children{height:20px;padding-left:31px;color:#8b9297;font-size:10px;line-height:20px}
+.service-children[hidden],.workspace-children[hidden],.explorer-list[hidden]{display:none!important}
+.service-tree button{cursor:pointer}
+.service-tree button .tree-caret{cursor:pointer}
+#play-hud{position:absolute;z-index:8;left:10px;top:10px;display:flex;align-items:center;gap:12px;padding:6px 8px;background:#202a32dd;color:white;border-radius:3px;font-size:11px}
+#play-hud[hidden]{display:none}
+#play-hud button{border:1px solid #ffffff70;border-radius:2px;background:#3d484f;color:white;padding:3px 9px;cursor:pointer}
+#viewport.testing{cursor:crosshair}
+@media(max-width:700px){.place-meta-bar #game-description{display:none}.studio-workspace{height:calc(100% - 188px);grid-template-columns:1fr}.left-docks,.right-panels{display:none}.start-content{width:calc(100% - 32px);margin:30px auto}}
+
+.script-instance-icon{width:16px;flex:0 0 16px;color:#44709a;font-size:14px;text-align:center}.script-label{display:block;margin:9px 0 4px;color:#555;font-size:10px}.properties #script-source{display:block;width:100%;height:230px;resize:vertical;padding:8px;border:1px solid #b8bdc1;border-radius:2px;background:#fbfbfb;color:#242424;font:12px Consolas,"Courier New",monospace;line-height:1.5;tab-size:4}.script-help{color:#747b80;font-size:9px;line-height:1.4}
+.place-meta-bar #publish-top{border-color:#008bd6;background:#00a2ff;color:#fff;font-weight:600;cursor:pointer}.place-meta-bar #publish-top:disabled{opacity:.6;cursor:wait}
+.studio-page:before,.studio-page:after{display:none}
+.explorer-filter{height:20px!important;min-height:20px!important;margin:3px 4px!important;font:9px "Segoe UI",Arial,sans-serif!important}
+.explorer-filter::placeholder{font-size:9px}
+.explorer-instance{position:relative;display:flex;align-items:center;min-width:0}
+.explorer-instance .object-row{flex:1;min-width:0;padding-right:22px}
+.explorer-instance .object-row span{overflow:hidden;text-overflow:ellipsis}
+.insert-child{position:absolute;right:1px;top:1px;width:17px;height:16px;padding:0;border:0;border-radius:2px;background:#e5e5e5;color:#424242;font:14px/15px "Segoe UI",Arial,sans-serif;opacity:0;cursor:pointer}
+.explorer-instance:hover .insert-child,.explorer-instance:focus-within .insert-child{opacity:1}
+.insert-child:hover{background:#d3e8f6;color:#17699c}
+.instance-insert-menu{position:absolute;z-index:12;left:20px;top:1px;min-width:112px;padding:3px;background:#fff;border:1px solid #aaa;box-shadow:0 2px 7px #0003}
+.instance-insert-menu button{display:block;width:100%;height:22px;padding:0 7px;border:0;background:#fff;text-align:left;font:10px "Segoe UI",Arial,sans-serif;color:#333;cursor:pointer}
+.instance-insert-menu button:hover{background:#dceefa}
+#viewport-gizmo{width:95px;height:95px;perspective:240px;touch-action:none;cursor:grab;overflow:visible}
+#viewport-gizmo:active{cursor:grabbing}
+.gizmo-cube-3d{position:absolute;left:34px;top:34px;width:28px;height:28px;transform-style:preserve-3d;transition:transform .08s linear}
+.gizmo-face{position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;padding:0;border:1px solid #73777a;background:linear-gradient(145deg,#f1f2f3,#c4c8ca);color:#4c5358;font:700 8px "Segoe UI",Arial,sans-serif;backface-visibility:hidden;cursor:pointer}
+.gizmo-face:hover{background:#d9eaf6;color:#1670a6}
+.face-front{transform:translateZ(14px)}.face-back{transform:rotateY(180deg) translateZ(14px)}.face-right{transform:rotateY(90deg) translateZ(14px)}.face-left{transform:rotateY(-90deg) translateZ(14px)}.face-top{transform:rotateX(90deg) translateZ(14px);background:#d9dcde}.face-bottom{transform:rotateX(-90deg) translateZ(14px)}
+.gizmo-axis{position:absolute;z-index:2;width:17px;height:17px;padding:0;border:1px solid #fff;border-radius:50%;color:#fff;font:700 10px/15px "Segoe UI",Arial,sans-serif;text-align:center;cursor:pointer;box-shadow:0 1px 2px #3335}
+.gizmo-axis.x{right:8px;top:51px;background:#d9534f}.gizmo-axis.y{left:39px;top:5px;background:#61a85b}.gizmo-axis.z{left:8px;top:57px;background:#3985c4}
+.child-instance{margin-left:18px}
+.test-group #stop-play{background:#f8f8f8!important;border:1px solid transparent!important;color:#85898b!important}
+.test-group #stop-play .ribbon-art{filter:grayscale(1)!important;opacity:.65}
+.studio-page.testing .test-group #stop-play{background:#f4dddd!important;border:1px solid #d99292!important;color:#8e2929!important}
+.studio-page.testing .test-group #stop-play .ribbon-art{filter:sepia(1) saturate(7) hue-rotate(320deg)!important;opacity:1}
+
+/* Keep toolbar and Toolbox selection colors at the Studio defaults. */
+.toolbox .bg-choice.active{outline:none!important}
+.test-group .play-action{background:#f8f8f8!important;color:#3f474c!important}
+.test-group .play-action:hover{background:#e7f4fb!important}
+.studio-page.testing .test-group .play-action{background:#d8dadd!important;color:#777!important}
+
+/* Toolbox remains mounted so its existing controls and event handlers stay available. */
+.toolbox-ribbon{display:none!important}
+@media(min-width:701px){
+  .studio-workspace{grid-template-columns:minmax(0,1fr) 21.5%!important}
+  .studio-workspace>.viewport-wrap{grid-column:1}
+  .studio-workspace>.right-panels{grid-column:2}
+  .studio-workspace>.left-docks{display:none!important}
+}
+
+/* Use the downloaded Studio PNGs at their native resolution; the prior
+   38–44 px sizing enlarged 18–35 px source artwork and made it look soft. */
+.ribbon-group .ribbon-art:not(.small){width:auto!important;height:auto!important;max-width:38px!important;max-height:34px!important;object-fit:contain!important;image-rendering:auto!important}
+.transform-group .tool .ribbon-art{width:auto!important;height:auto!important;max-width:33px!important;max-height:32px!important}
+.edit-group .ribbon-art.small,.clipboard-group .ribbon-art.small{width:auto!important;height:auto!important;max-width:24px!important;max-height:29px!important;object-fit:contain!important}
+.file-menu{width:250px}
+.file-menu #download-place,.file-menu #studio-settings-open{display:block;cursor:pointer}
+.studio-settings-dialog{width:min(380px,calc(100vw - 28px))}
+.studio-settings-dialog form{gap:14px}
+.studio-settings-dialog .studio-check{display:flex;align-items:center;gap:9px;min-height:22px}
+
+.view-tools-group .large-ribbon-icon,.plugins-tools-group .large-ribbon-icon{min-width:74px}
+.view-tools-group .large-ribbon-icon[aria-pressed="true"]{background:#dceef8;border-color:#9bc9e2}
+.plugins-empty{align-self:center;padding:8px 12px;color:#626a70;font-size:11px;white-space:nowrap}
+#test-game-chrome{position:absolute;z-index:7;inset:0;pointer-events:none;color:#fff;font:12px "Source Sans 3",Arial,sans-serif;text-shadow:0 1px 2px #0008}
+#test-game-chrome[hidden]{display:none}
+#test-game-chrome button,#test-game-chat input{pointer-events:auto;font:inherit}
+.test-game-topbar{position:absolute;top:9px;left:10px;display:flex;align-items:center;gap:4px;padding:4px;border-radius:5px;background:#202a32c9;pointer-events:auto}
+.test-game-topbar button{min-width:30px;height:28px;border:0;border-radius:3px;background:#ffffff18;color:#fff;cursor:pointer}
+.test-game-topbar button:hover{background:#ffffff35}
+#test-game-title{padding:0 7px;font-weight:600}
+#test-game-player-list{position:absolute;top:10px;right:10px;display:flex;min-width:132px;flex-direction:column;gap:5px;padding:9px 11px;border-radius:4px;background:#202a32c9}
+#test-game-player-list[hidden],#test-game-chat[hidden],#test-game-menu[hidden]{display:none}
+#test-game-player-list strong{padding-bottom:4px;border-bottom:1px solid #ffffff4a}
+#test-game-chat{position:absolute;bottom:12px;left:10px;width:min(320px,45%);padding:8px;border-radius:4px;background:#202a32bd;pointer-events:auto}
+.test-game-chat-log{max-height:90px;overflow:auto;margin-bottom:7px;line-height:1.35}
+#test-game-chat input{width:100%;height:28px;padding:0 8px;border:1px solid #ffffff57;border-radius:3px;background:#ffffffeb;color:#222;text-shadow:none}
+#test-game-menu{position:absolute;top:50%;left:50%;display:grid;min-width:190px;gap:8px;padding:18px;transform:translate(-50%,-50%);border:1px solid #ffffff48;border-radius:6px;background:#202a32f2;pointer-events:auto}
+#test-game-menu strong{margin-bottom:4px;font-size:16px}
+#test-game-menu button{height:30px;border:1px solid #ffffff45;border-radius:3px;background:#ffffff18;color:#fff;cursor:pointer}
+#test-game-menu button:hover{background:#ffffff32}
+.studio-settings-dialog .studio-check input{width:14px;min-height:14px;margin:0;accent-color:#00a2e8}
+.studio-settings-dialog .studio-range{grid-template-columns:1fr auto;align-items:center;gap:3px 8px}
+.studio-settings-dialog .studio-range output{color:#687078;font-variant-numeric:tabular-nums}
+.studio-settings-dialog .studio-range input[type=range]{grid-column:1/-1;width:100%;min-height:18px;padding:0;accent-color:#00a2e8}

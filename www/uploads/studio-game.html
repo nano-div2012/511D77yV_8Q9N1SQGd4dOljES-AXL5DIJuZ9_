@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Playable experience page for games created in Studio; separate from the editor UI. -->
+<html lang="en">
+<head>
+  <script src="../asset-pack.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game details</title>
+</head>
+<body>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get("id") || params.get("studioPlace") || "";
+    location.replace("/index.html?studioPlace=" + encodeURIComponent(id));
+  </script>
+</body>
+</html>

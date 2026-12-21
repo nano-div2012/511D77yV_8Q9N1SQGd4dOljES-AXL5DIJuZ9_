@@ -1,0 +1,26 @@
+.avatar-shop-frame-wrap {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  background: #f2f4f5;
+}
+
+#catalog-reference-host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  background: #f2f4f5;
+}
+
+.catalog-host-loading {
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  color: #60666a;
+  font: 600 16px 'HCo Gotham SSm', Arial, sans-serif;
+}
+
+#catalog-shop-runtime[hidden] {
+  display: none !important;
+}
+.catalog-load-error{grid-column:1/-1;padding:30px 16px;text-align:center;color:#555;font:14px/1.5 'Source Sans Pro',Arial,sans-serif}.catalog-load-error button{margin-left:10px;border:0;border-radius:4px;background:#00a2ff;color:#fff;padding:8px 14px;font-weight:600;cursor:pointer}.catalog-load-error button:disabled{opacity:.65;cursor:wait}
